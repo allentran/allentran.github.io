@@ -2,31 +2,28 @@
 <!DOCTYPE html>
 <html>
 <meta charset="utf-8">
-<title>Uncovering the Structure of the US Economy</title>
+<title>Traffic Speeds by Zipcode</title>
 <link rel="stylesheet" href="stylesheets/styles.css">
 <link rel="stylesheet" href="stylesheets/pygment_trac.css">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<!--[if lt IE 9]>
-<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<![endif]-->
 <script src="d3/d3.v3.js"></script>
 
       <div class="wrapper">
       <header>
         <h1>Allen Tran</h1>
         <p>
-        <a href="/"><img src="static/fb_prof.jpg" class="profile_pic"></a>
+        <a href="/"><img src="static/headshot.jpeg" class="profile_pic" alt="Allen Tran"></a>
         </p>
-
 
         <p class="view">
-        <a href="http://www.twitter.com/fakeallentran">Twitter</a>
-        </br>
+        <a href="https://scholar.google.com/citations?user=3eJ9gwEAAAAJ">Google Scholar</a>
+        <br>
+        <a href="https://x.com/fakeallentran">X / Twitter</a>
+        <br>
         <a href="https://www.linkedin.com/in/realallentran">LinkedIn</a>
-        </br>
+        <br>
         <a href="https://github.com/allentran">GitHub</a>
         </p>
-
       </header>
       <section>
 <h1>Traffic Speeds by Zipcode</h1>
@@ -34,20 +31,9 @@
 <p>Finding a dataset of traffic speeds by zip code is a surprisingly hard thing to do.  When I was working at the Census RDC at UCLA, I had plenty of time to spare while waiting out time on the cluster so I created my own. Time + many asynchronous requests + many rotating proxy servers.</p>
 <p>The map below shows average travel speeds from all 32,000+ zip code tabulation areas.  The average travel speed was calculated as the mean speed from trips to the nearest neighbors.  All up, this used data from slightly less than 5 million trips.</p>
 <p>I found nearest neighbors via grouping zip codes by geohash.  Look up geohashing if this is unfamiliar, it'll save you from many Haversine calculations.</p>
- <iframe width="500" height="500" scrolling="no" frameborder="no" src="https://www.google.com/fusiontables/embedviz?q=select+col11%3E%3E1+from+1jOTreUPoMYIFf7b0eszvlLHnTPJigQwzwSWERXG3&amp;viz=MAP&amp;h=false&amp;lat=33.82711840202309&amp;lng=-118.06379095556643&amp;t=1&amp;z=9&amp;l=col11%3E%3E1&amp;y=2&amp;tmplt=2&amp;hml=GEOCODABLE"></iframe>
+ <p><i>(The interactive map was hosted on Google Fusion Tables, which Google shut down in 2019.)</i></p>
       </section>
       <footer>
         <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
       </footer>
-    </div> 
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-44127827-2', 'auto');
-  ga('send', 'pageview');
-
-</script>
+    </div>

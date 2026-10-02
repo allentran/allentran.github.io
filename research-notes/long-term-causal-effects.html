@@ -2,33 +2,74 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Long-term answers from short-term experiments — Allen Tran</title>
+    <title>Measuring forever — Allen Tran</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The decision is permanent; the experiment lasts two weeks. The standard fix quietly answers a different question. A better one comes from treating an A/B test as a measurement of how the world moves, rather than of where it ends up.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Measuring forever">
+    <meta property="og:description" content="The decision is permanent; the experiment lasts two weeks. The standard fix quietly answers a different question. A better one comes from treating an A/B test as a measurement of how the world moves, rather than of where it ends up.">
+    <meta property="og:url" content="https://allentran.github.io/research-notes/long-term-causal-effects.html">
+    <meta property="og:image" content="https://allentran.github.io/static/headshot.jpeg">
+    <meta name="twitter:card" content="summary">
     <link rel="stylesheet" href="../stylesheets/styles.css">
   </head>
   <body>
     <div class="wrapper">
       <header>
         <h1>Allen Tran</h1>
+        <p>
+        <a href="../index.html"><img src="../static/headshot.jpeg" class="profile_pic" alt="Allen Tran"></a>
+        </p>
+
+        <p class="view">
+        <a href="https://scholar.google.com/citations?user=3eJ9gwEAAAAJ">Google Scholar</a>
+        <br>
+        <a href="https://x.com/fakeallentran">X / Twitter</a>
+        <br>
+        <a href="https://www.linkedin.com/in/realallentran">LinkedIn</a>
+        <br>
+        <a href="https://github.com/allentran">GitHub</a>
+        </p>
         <p><a href="../index.html">&larr; Home</a></p>
       </header>
-      <section>
-        <h1>Long-term answers from short-term experiments</h1>
-        <p><em>Allen Tran, Aurélien Bibaut, and Nathan Kallus</em></p>
-        <p><a href="https://arxiv.org/abs/2311.08527"><strong>Read the paper &rarr;</strong></a></p>
+      <section class="article">
+        <h1>Measuring forever</h1>
+        <p class="dek">The decision is permanent; the experiment lasts two weeks. The standard fix quietly answers a different question. A better one comes from treating an A/B test as a measurement of how the world moves, rather than of where it ends up.</p>
+        <p class="byline"><em>Allen Tran, Aurélien Bibaut, and Nathan Kallus</em> &middot; ICML 2024 (oral)</p>
+        <p><a href="https://arxiv.org/abs/2311.08527"><strong>Read the paper &rarr;</strong></a> &nbsp; <a href="https://github.com/allentran/long-term-ate-orl"><strong>Code &rarr;</strong></a></p>
         <hr>
 
-        <p>Experiments are often much shorter than the decisions they are meant to inform. A platform may test a product change for a few weeks but care about its effect over years. A clinical trial may observe a new treatment briefly even though patients would take it indefinitely.</p>
+        <p>A streaming service redesigns its homepage. If the redesign ships, members will live with it for years. The test that decides whether it ships will run for a few weeks. A drug meant to be taken daily for decades is approved on the strength of a trial measured in months. A city weighs a permanent change to air quality using studies far shorter than a childhood. In each case, the thing we want to know unfolds over a horizon no experiment will ever cover.</p>
 
-        <p>For a one-time intervention, researchers sometimes bridge this gap with a surrogate: measure an early outcome, then use its known relationship with the later outcome. But a continuing treatment creates a harder problem. Tomorrow’s dose, recommendation, or product experience can have its own direct effect. The long run is not merely the delayed echo of what happened during the experiment.</p>
+        <p>The established workaround is the surrogate. Find an early outcome that sits on the causal path to the late one&mdash;a biomarker, a week-two engagement metric&mdash;measure the treatment’s effect on it, and use a separate observational dataset to map surrogates to long-run outcomes. The surrogate index made this approach far more practical, and for many problems it is the right tool. It works best for <em>shocks</em>: a one-time discount, a training course, a short course of medication. When the intervention is over by the time the surrogate is measured, it is reasonable to believe the surrogate carries everything the intervention did.</p>
 
-        <p>Our paper treats this as a sequential decision problem. The experiment reveals how treatment changes the next state of the world: a person’s behavior, health, or other relevant condition. Observational data can then help describe how those states evolve over longer horizons. Put together, this begins to look like offline reinforcement learning, except the goal is causal measurement rather than choosing a policy.</p>
+        <p>A homepage redesign is not a shock. Neither is a daily pill or a polluted river. These are <em>long-term treatments</em>: continual exposures that keep acting on people after the experiment stops watching. Next month’s homepage has its own effect next month. No early outcome can mediate an effect that hasn’t happened yet.</p>
 
-        <p>This connection gives us a way to estimate the effect of continual treatment from short-term experimental observations. We use doubly robust estimators, which combine a model of outcomes with a model of treatment assignment. If either component is correctly specified, the estimator can still be consistent. We also develop confidence intervals, because a long-range point estimate without a credible account of uncertainty is not much of an answer.</p>
+        <p>Our first result makes this concrete, and it is a little unsettling. In our setting, even when every surrogate assumption holds, the surrogate index does not estimate a noisy version of the long-term effect of a long-term treatment. It estimates something else exactly: the long-term effect of a treatment that <em>stops</em> at the moment the surrogates are measured. Ask it what a permanent change will do, and it answers what a two-week change would have done. Nothing in the output warns you that the question was swapped.</p>
 
-        <p>No method gets the future for free. The approach relies on assumptions about how the measured state carries relevant information forward and about what can be learned from the available experimental and observational data. The virtue is that these assumptions address continual exposure directly, instead of quietly treating a long-term treatment like a one-time shock.</p>
+        <p class="break">&middot;&middot;&middot;</p>
 
-        <p>The broader idea is simple: a short experiment may not show us the distant outcome, but it can show us the machinery that produces it. If we can model that machinery carefully, we can reason about effects that take longer to unfold than any practical experiment can run.</p>
+        <p>The way out is to change what we ask the experiment to measure. A short test cannot show the distant outcome, but it does show one step of the process that produces it: from the state each unit is in, under treatment and under control, what happens this period, and where does the unit end up next? If the state is rich enough to summarize where a trajectory is heading&mdash;the Markov assumption&mdash;and the gap between treated and control dynamics holds steady over time, then one observed step can be chained into an entire future.</p>
+
+        <p>Stated that way, the problem is offline reinforcement learning. The state is the member’s or patient’s condition; the action is treatment or control; the reward is the per-period outcome. “Treat forever” and “never treat” are two policies, and the long-term average treatment effect is the difference in their discounted values. The experiment is simply logged data from a behavior policy that randomized. No long-run observational dataset is needed, and no surrogate has to mediate anything. The state does not need to carry the effect. It needs to describe where things are going.</p>
+
+        <p>One detail deserves its own paragraph, because it is the kind of trick that makes the formalism usable. Suppose we want the effect of treating for <i>T</i> periods and then stopping. That policy depends on the clock, so its value function does too, and non-stationary value functions are awkward to learn from a single transition. But any policy, stationary or not, induces a discounted occupancy measure&mdash;how much weight each state and action receives over time&mdash;and two policies with the same occupancy have the same value. We show that a <i>T</i>-period treatment has a stationary stochastic equivalent whose average treatment probability is exactly 1 &minus; <i>γ</i><sup><i>T</i></sup>. In practice, “treat for a year” becomes “flip a coin with that probability every period.” Under discounting, duration and probability are interchangeable, and a single stationary <i>Q</i>-function can price treatments of any length, from one period to forever. (The state-independent version is an approximation, and as we’ll see, it is weakest for the shortest durations.)</p>
+
+        <p>For estimation we use a doubly robust estimator built on the efficient influence function from the off-policy evaluation literature. It combines two learned pieces: the <i>Q</i>-function, and a density ratio comparing how often each state would be occupied under the target policy with how often it appears in the experiment. Either piece can be estimated with flexible machine learning, each converging slower than root-<i>n</i>, as long as the product of their errors shrinks fast enough; if either one is right, the estimate is consistent. With cross-fitting, the estimator is asymptotically normal and efficient, so the long-range estimate comes with a confidence interval rather than a bare number.</p>
+
+        <p class="break">&middot;&middot;&middot;</p>
+
+        <p>The assumptions do real work, and they are worth naming plainly. The state must be Markov, which in practice means rich. The difference between treated and control dynamics must be stable, though overall levels can drift. And overlap is more demanding than in a standard experiment: the test has to reach every kind of unit whose future we care about, so a test run only on new members cannot speak for tenured ones.</p>
+
+        <p>We first checked the method in a simulation built to resemble a subscription service: tenure drifts upward unless a member churns, revenue rises with tenure but levels off, and the treatment both lifts revenue and nudges members toward longer tenure. The true effect therefore grows with how long the treatment lasts. Our estimates track it at every duration from a single period to permanent, using two periods of experimental data. A surrogate index that sees the same two periods returns a flat answer&mdash;correct for a one-period treatment, and increasingly too small after that. Give the surrogate index as many periods of data as the treatment lasts and it matches the truth, which is to say it works once the experiment is as long as the question.</p>
+
+        <p>We also tried to break it. Thinning out the experiment’s coverage of part of the state space inflates the variance, as theory predicts, though it takes heavy downweighting before it matters. Hiding a state variable is more dangerous: as the hidden variable becomes more relevant to the dynamics, estimates are pulled toward the mean and effects are understated, sometimes badly. If you adopt this approach, invest in the state.</p>
+
+        <p>Finally, we turned to a sepsis simulator from the clinical reinforcement-learning literature, with vital signs as states and discharge or death as the outcome. We treated each combination of antibiotics, vasopressors, and mechanical ventilation as a candidate long-term treatment. Ventilation alone has effects close to zero, and our confidence intervals cover zero at every duration. Ventilation with antibiotics has a large effect that grows the longer it continues, and our estimates follow that growth. They are least accurate for the shortest durations, where the coin-flip approximation is weakest. The surrogate index is accurate only for one-period treatments. For ventilation alone, it looks right at every duration&mdash;but only because duration doesn’t matter for that treatment. It is right for the wrong reason, which is the most dangerous way to be right.</p>
+
+        <p class="break">&middot;&middot;&middot;</p>
+
+        <p>The practical shift is in how one reads an experiment. We usually treat an A/B test as a measurement of an outcome and then argue about how far that outcome extrapolates. Read instead as a measurement of a transition law&mdash;how the world steps forward under each arm&mdash;the same two weeks of data say something precise about year three. They can’t show year three directly. But if the state is rich enough, year three is made of nothing except those steps.</p>
       </section>
     </div>
   </body>

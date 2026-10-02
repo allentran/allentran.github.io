@@ -3,42 +3,32 @@
 <html>
 <meta charset="utf-8">
 <title>Towards Anything2Vec</title>
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    tex2jax: {
-      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-      processEscapes: true
-    }
-  });
+<script>
+  window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true}};
 </script>
-<script type="text/javascript"
-        src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <link rel="stylesheet" href="stylesheets/styles.css">
 <link rel="stylesheet" href="stylesheets/pygment_trac.css">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-<!--[if lt IE 9]>
-<script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-<![endif]-->
 <script src="d3/d3.v3.js"></script>
 
 <div class="wrapper">
     <header>
-    <h1>Allen Tran</h1>
-    <p>
-        <a href="/"><img src="static/fb_prof.jpg" class="profile_pic"></a>
-    </p>
+        <h1>Allen Tran</h1>
+        <p>
+        <a href="/"><img src="static/headshot.jpeg" class="profile_pic" alt="Allen Tran"></a>
+        </p>
 
-
-    <p class="view">
-        <a href="http://www.twitter.com/fakeallentran">Twitter</a>
-        </br>
+        <p class="view">
+        <a href="https://scholar.google.com/citations?user=3eJ9gwEAAAAJ">Google Scholar</a>
+        <br>
+        <a href="https://x.com/fakeallentran">X / Twitter</a>
+        <br>
         <a href="https://www.linkedin.com/in/realallentran">LinkedIn</a>
-        </br>
+        <br>
         <a href="https://github.com/allentran">GitHub</a>
-    </p>
-
-    </header>
+        </p>
+      </header>
     <section>
 <h1>Towards Anything2Vec</h1>
 <p><i>June 14, 2015</i></p>
@@ -69,15 +59,4 @@ I don't have any king - man = queen tricks but for what it's worth, the closest 
 Intuitively, the algorithm will learn representations such that patents with similar sets of cited or citing patents will be near each other.  Note that the clustering itself is not so innovative, since a graph database and suitable queries can do the same thing.  What is useful however, are the learned representations, which can be used directly in machine learning models, either in addition to hand tuned features or like in modern NLP, as the features themselves. For example, if you have social network data, learn vectors for each person and train a model of dating.  It'd be fun to see if it would learn gender and even sexual preferences. 
 </p>
 </section>
-</div> 
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-44127827-2', 'auto');
-  ga('send', 'pageview');
-
-</script>
+</div>

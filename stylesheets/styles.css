@@ -1,10 +1,10 @@
-@import url(https://fonts.googleapis.com/css?family=Lato:300italic,700italic,300,700);
+@import url(https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap);
 
 body {
   padding:50px;
   font:14px/1.5 Lato, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  color:#777;
-  font-weight:300;
+  color:#555;
+  font-weight:400;
 }
 
 .profile_pic {
@@ -39,14 +39,14 @@ h3, h4, h5, h6 {
 }
 
 a {
-  color:#39c;
+  color:#1f75b0;
   font-weight:400;
   text-decoration:none;
 }
 
 a small {
   font-size:11px;
-  color:#777;
+  color:#666;
   margin-top:-0.6em;
   display:block;
 }
@@ -269,4 +269,27 @@ figure {
     display: table;
     max-width: 110%; /* demo; set some amount (px or %) if you can */
     margin: 10px auto; /* not needed unless you want centered */
+}
+
+section.article p, section.article li {
+  font-size:15px;
+  line-height:1.65;
+}
+
+section.article p.dek {
+  font-size:17px;
+  line-height:1.5;
+  font-style:italic;
+  color:#444;
+}
+
+section.article p.byline {
+  font-size:14px;
+}
+
+section.article p.break {
+  text-align:center;
+  letter-spacing:12px;
+  color:#aaa;
+  margin:28px 0;
 }
